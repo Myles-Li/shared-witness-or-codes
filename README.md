@@ -2,13 +2,17 @@
 
 Two cast lists may share a first name and a surname without sharing a person. How many extra bits must a system keep to distinguish that case from a real match?
 
-[Research note](paper.pdf) · [Source](paper.typ) · [Lean proofs](Pairing.lean) · [Verification map and prior work](Verification.md) · [Measured runs](results/)
+[Research note](paper.pdf) · [LaTeX source](paper.tex) · [Build the PDF](BUILD.md) · [Lean proofs](Pairing.lean) · [Verification map and prior work](Verification.md) · [Measured runs](results/)
 
 Classical group tests suffice when the decoder knows nothing about the two attribute counts. Here we give it **both complete histograms for free**. We derive a converse by switching one rectangle against a shared background, plus a separate extraction for matchings, where filling an entire rectangle is illegal.
 
 - On polynomial grids with at least s labels per side, arbitrary simple lists of size at most s, and e adversarial errors per list, a common binary OR bank needs order s² + se bits. An unrestricted encoder needs order s log s + e. Both statements require legal singleton probes and correctness on every promised pair.
 - For matchings a bank chosen from the histograms needs order s log s + se. The OR restriction on the observation, the query family, and the quantifiers matter.
 - In a development experiment with 2,378 film IDs, a direct 14-identifier head got 4,236 of 4,305 positive pairs and had no false positives on 4,326 disjoint pairs. No vocabulary scan was required. A complete fact table was smaller and perfect. Text transfer and false positives varied substantially with prompt and corpus. Numerical scores here are empirical and carry no bit guarantee.
+
+## Preprint update
+
+Version 1.0.1 uses the official JMLR preprint layout. It preserves the statements, proofs, measurements, caveats and Lean coverage of [v1.0.0](https://github.com/Myles-Li/shared-witness-or-codes/releases/tag/v1.0.0). The paper now includes a linked bibliography. The layout carries no implication of submission or acceptance.
 
 ## Reproduce
 
@@ -43,7 +47,7 @@ python -B hard.py data > hard.jsonl
 python -B failures.py data
 ```
 
-Rebuild the note with Python bindings typst 0.15.2, reportlab 4.4.9 and pypdf 6.21.4 using `python -B build.py`. This writes paper.pdf. Fonts and PDF library versions can affect rendering. Run the manifest check on the supplied files before regenerating any of them.
+To rebuild the [11-page PDF](paper.pdf), follow the [LaTeX build instructions](BUILD.md). They specify the official style revision, its SHA-256, the timestamp and a command for obtaining the style. The original [Typst source](paper.typ) remains available at its previous path for readers of v1.0.0. It belongs with the [v1.0.0 build script](https://github.com/Myles-Li/shared-witness-or-codes/blob/v1.0.0/build.py). The current build uses [paper.tex](paper.tex).
 
 ## Read the measurements
 
@@ -53,8 +57,8 @@ The labels `acl` and `acl23` refer to 2024 and 2023. `alpha` uses lexical order.
 
 ## Reuse and provenance
 
-Version 1.0.0. Cite *Pairing information in shared-witness queries*, version 1.0.0, with the source link where obtained. Retain existing notices and identify changes. The study and initial screening arose from the AI4Math project. Codex assisted with research, software, proofs and writing. No external review is implied.
+Cite *Pairing information in shared-witness queries*, [version 1.0.1](https://github.com/Myles-Li/shared-witness-or-codes/releases/tag/v1.0.1). Retain existing notices and identify changes. The study and initial screening arose from the AI4Math project. Codex assisted with research, software, proofs and writing. No external review is implied.
 
-- [MIT](LICENSE) applies to the original Python and Lean files, including the code examples in this README.
+- [MIT](LICENSE) covers the research scripts, [Pairing.lean](Pairing.lean) and the code examples in this README. The AI4Math build helpers [build.py](build.py) and [check_pdf.py](check_pdf.py) and the blank LaTeX starter are covered by the separate [MIT notice](STYLE-LICENSE). Keep the applicable notices when redistributing the code.
 - [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) covers the original prose, article source, paper, tables and original compilation of numerical results to the extent copyright applies. SHA256SUMS is a file-integrity record. Embedded fonts and dependency output keep their own terms.
-- No third-party datasets, pretrained weights, mathlib sources, or upstream code are distributed. Input data and dependencies retain their own terms. See [source and rights notes](Verification.md).
+- The official JMLR style, third-party datasets, pretrained weights and mathlib sources are excluded. Input data and dependencies retain their own terms. See [source and rights notes](Verification.md).
